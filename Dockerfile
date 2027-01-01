@@ -1,13 +1,13 @@
 # Upgradarr: one small container with its own ffprobe and MediaInfo.
-FROM python:3.13-slim
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ffmpeg mediainfo \
+ && apt-get install -y --no-install-recommends ffmpeg=7:7.1.6-0+deb13u1 mediainfo=25.04-1 \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.lock .
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: -r requirements.lock
 
 COPY src/ /app/src/
 COPY scripts/ /app/scripts/
