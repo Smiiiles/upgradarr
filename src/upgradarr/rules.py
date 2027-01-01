@@ -41,6 +41,8 @@ DEFAULT_RULES: dict[str, Any] = {
     "listed_runtime_max_ratio": 1.7,
     "audio_lossy_bitrate_ratio": 1.5,
     "upscale_is_suspicious": True,
+    # false where Radarr and Sonarr are trusted to read the resolution from the file themselves.
+    "check_resolution": True,
     # Sum of per-track byte counts must be within this share of the file size to be trusted.
     "stats_size_tolerance": [0.85, 1.02],
     "duration_mismatch_fraction": 0.05,

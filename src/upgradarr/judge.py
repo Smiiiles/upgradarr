@@ -476,7 +476,7 @@ def standalone_problems(new: MediaFacts, claims: Claims, ctx: Context, old: Medi
                                 f"not sourced at {RES_LABEL[video.res_class]}.", hard=bool(rules["upscale_is_suspicious"])))
 
     cls = video.res_class
-    if cls and claims.resolution and _RES_ORDER[cls] < _RES_ORDER[claims.resolution]:
+    if rules["check_resolution"] and cls and claims.resolution and _RES_ORDER[cls] < _RES_ORDER[claims.resolution]:
         problems.append(Problem("resolution_mismatch", f"The name says {RES_LABEL[claims.resolution]} but the picture "
                                 f"is {video.width}×{video.height} ({RES_LABEL[cls]})."))
     if claims.hdr and not video.is_hdr:

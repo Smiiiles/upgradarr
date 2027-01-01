@@ -11,6 +11,7 @@ from upgradarr.config import ConfigError, load_config
 from upgradarr.judge import Context, judge
 from upgradarr.origin import find_origin
 from upgradarr.probe import facts_from_raw
+from upgradarr.rules import merge_rules
 
 FAKE = "Example.Film.2001.2160p.BluRay.REMUX.HEVC-GROUP"
 SIZE = 50_000_000
@@ -280,3 +281,11 @@ def test_the_tag_setting():
     assert cfg.suspicious_tag == "check-me" and not cfg.can_write
     with pytest.raises(ConfigError):
         load_config(None, {"UPGRADARR_SUSPICIOUS_TAG": "not a tag"})
+
+
+@pytest.mark.parametrize("on", [True, False])
+def test_the_resolution_check_can_be_left_to_the_apps(on):
+    engine, _fake, _analyser = app_with("mislabelled_2160_is_1080")
+    engine.cfg.rules = merge_rules({"check_resolution": on})
+    engine.scan_library(wait=True, names=True)
+    assert ("The name says 4K" in str(engine.store.list_checks())) is on
